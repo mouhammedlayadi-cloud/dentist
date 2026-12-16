@@ -1,0 +1,27 @@
+{
+  "name": "dr-zouaoui-dental-clinic",
+  "version": "1.0.0",
+  "description": "الموقع الرسمي ولوحة تسيير المواعيد لعيادة الدكتور محمد زواوي - جراحة الأسنان",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:public": "APP_MODE=public PORT=3000 node server.js",
+    "start:admin": "APP_MODE=admin PORT=3001 node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.2.8",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/tajawal": "^5.3.1",
+    "@supabase/supabase-js": "^2.109.0",
+    "better-sqlite3": "^12.11.1",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7",
+    "serverless-http": "^4.0.0",
+    "ws": "^8.23.3"
+  }
+}

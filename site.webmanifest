@@ -1,0 +1,17 @@
+{
+  "name": "عيادة الدكتور محمد زواوي - جراحة الأسنان",
+  "short_name": "د. محمد زواوي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0866FF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

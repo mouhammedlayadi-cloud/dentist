@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="شعار عيادة الدكتور محمد زواوي - سن تنظفها أداة طبيب الأسنان">
+  <defs>
+    <linearGradient id="metaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E78FF"/>
+      <stop offset="100%" stop-color="#0866FF"/>
+    </linearGradient>
+    <linearGradient id="scalerHandle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEBFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Meta-style rounded square badge -->
+  <rect width="64" height="64" rx="17" fill="url(#metaBg)"/>
+
+  <!-- Clean, balanced white molar tooth (slightly shifted down-left for dynamic space) -->
+  <path d="M18.8 20.5C14.3 20.5 11.2 24.1 11.2 29.3C11.2 35.1 13.7 40.3 15.6 46.5C16.7 49.9 18.6 51.6 20.8 51.6C23 51.6 24.2 49 25.3 45C25.9 43 26.7 42.1 27.9 42.1C29.1 42.1 29.9 43 30.5 45C31.6 49 32.8 51.6 35 51.6C37.2 51.6 39.1 49.9 40.2 46.5C42.1 40.3 44.6 35.1 44.6 29.3C44.6 24.1 41.5 20.5 37 20.5C34.1 20.5 32.2 22 30.4 22.6C28.8 23.1 27 23.1 25.4 22.6C23.6 22 21.7 20.5 18.8 20.5Z" fill="#FFFFFF"/>
+
+  <!-- Subtle enamel shine curve on left cusp -->
+  <path d="M15.8 30C15.5 26.6 17.1 24.4 20 24.1" fill="none" stroke="#CFE3FF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Delicate blue cleaning-arc shimmer where the scaler sweeps the right crown -->
+  <path d="M35.8 25.2C38.6 26.2 40.1 28.9 39.7 32.2" fill="none" stroke="#99C2FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M33.2 28.2C34.9 28.8 35.8 30.3 35.6 32.1" fill="none" stroke="#CFE3FF" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Crisp slim dental scaler (ultrasonic/sickle probe) entering cleanly from top-right -->
+  <!-- Ergonomic handle with subtle grip stripes -->
+  <path d="M55 11.4L44.8 21.6" stroke="url(#scalerHandle)" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M51 13.4L53 15.4M48.4 16L50.4 18" stroke="#0866FF" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <!-- Slim metallic collar -->
+  <circle cx="44.2" cy="22.2" r="2.1" fill="#FFFFFF" stroke="#0866FF" stroke-width="1.1"/>
+  <!-- Fine curved tapered tip resting lightly against the upper-right tooth surface -->
+  <path d="M43.6 22.8C41.8 24.6 40.3 25.4 38.2 26.1C36.6 26.6 35.5 27.6 34.8 29" fill="none" stroke="#0866FF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M43.6 22.8C41.8 24.6 40.3 25.4 38.2 26.1C36.6 26.6 35.5 27.6 34.8 29" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Tiny precision point contact -->
+  <circle cx="34.6" cy="29.3" r="1.15" fill="#0866FF"/>
+
+  <!-- Cleanliness sparkles -->
+  <path d="M27.8 8.2L28.7 11.4L31.9 12.3L28.7 13.2L27.8 16.4L26.9 13.2L23.7 12.3L26.9 11.4Z" fill="#FFFFFF"/>
+  <path d="M51.5 27L52.1 28.8L53.9 29.4L52.1 30L51.5 31.8L50.9 30L49.1 29.4L50.9 28.8Z" fill="#D6E8FF"/>
+  <circle cx="17.5" cy="14" r="1.4" fill="#CFE3FF"/>
+</svg>

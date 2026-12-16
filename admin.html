@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>لوحة التحكم | عيادة الدكتور محمد زواوي</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0866FF">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/fonts/cairo.css">
+  <link rel="stylesheet" href="/css/admin.css?v=13">
+</head>
+<body>
+  <!-- Login / First-Run Setup -->
+  <main class="login-page" id="login-view" hidden>
+    <div class="login-card">
+      <div class="login-header">
+        <img src="/logo.svg" alt="شعار العيادة" width="52" height="52">
+        <h1 id="login-title">لوحة التحكم</h1>
+        <p id="login-subtitle">أدخل بياناتك لإدارة العيادة والموقع</p>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="alert alert-error" id="login-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="username" id="username-label">اسم المستخدم</label>
+          <input type="text" id="username" name="username" dir="ltr" autocomplete="username" required placeholder="">
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" dir="ltr" autocomplete="current-password" required placeholder="••••••••">
+            <button type="button" class="toggle-pass" id="toggle-pass">إظهار</button>
+          </div>
+        </div>
+        <div class="field" id="setup-confirm-wrap" hidden>
+          <label for="setup-password-confirm">تأكيد كلمة المرور</label>
+          <input type="password" id="setup-password-confirm" dir="ltr" autocomplete="new-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">دخول</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/" class="back-link" id="login-back-link">العودة إلى الموقع</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple 5-Tab Admin Shell -->
+  <div class="app-shell" id="dashboard-view" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="cms-sidebar" aria-label="القائمة الرئيسية">
+      <div class="sb-head">
+        <img src="/logo.svg" alt="" width="34" height="34" id="sb-logo">
+        <div class="sb-brand">
+          <strong id="sb-site-name">عيادة الأسنان</strong>
+          <span id="admin-user-label">المدير</span>
+        </div>
+        <button type="button" class="btn-icon sb-close" id="sidebar-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <nav class="sb-nav">
+        <button type="button" class="sb-link is-active" data-tab="overview">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>الرئيسية</span>
+        </button>
+
+        <button type="button" class="sb-link" data-tab="appointments">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>المواعيد</span>
+          <span class="sb-badge" id="sb-new-appts" hidden>0</span>
+        </button>
+
+        <button type="button" class="sb-link" data-tab="content">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          <span>تعديل الموقع</span>
+        </button>
+
+        <button type="button" class="sb-link" data-tab="media">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/></svg>
+          <span>الصور والفيديو</span>
+        </button>
+
+        <button type="button" class="sb-link" data-tab="settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>المظهر والإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="sb-foot">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="sb-foot-link" id="sb-live-site-link">عرض الموقع ↗</a>
+        <button type="button" class="sb-foot-link is-danger" id="btn-logout">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button type="button" class="btn-icon sb-open" id="sidebar-open" aria-label="القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title" id="view-title">الرئيسية</h1>
+          <span class="status-dot" id="draft-pill" hidden>غير محفوظ</span>
+        </div>
+
+        <div class="topbar-actions" id="publish-bar">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-preview">معاينة</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-save-draft" hidden>حفظ كمسودة</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-publish">حفظ ونشر</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- 1. OVERVIEW -->
+        <section class="view" data-view="overview">
+          <div class="hint-line" id="smtp-banner" hidden>
+            <span id="smtp-banner-msg"></span>
+            <div class="hint-actions">
+              <button type="button" class="link-btn" id="banner-open-logs">عرض التنبيهات</button>
+              <button type="button" class="btn-icon btn-icon-xs" id="banner-dismiss" aria-label="إخفاء">✕</button>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <button type="button" class="kpi-card is-accent" data-goto="appointments">
+              <span class="kpi-lbl">مواعيد جديدة</span>
+              <strong class="kpi-val" id="ov-new-appts">0</strong>
+              <span class="kpi-sub">اليوم: <b id="ov-today-appts">0</b></span>
+            </button>
+            <div class="kpi-card">
+              <span class="kpi-lbl">زيارات الموقع</span>
+              <strong class="kpi-val" id="ov-total-views">0</strong>
+              <span class="kpi-sub">اليوم: <b id="ov-today-views">0</b></span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-lbl">مواعيد مؤكدة</span>
+              <strong class="kpi-val" id="ov-confirmed-appts">0</strong>
+              <span class="kpi-sub">الإجمالي: <b id="ov-all-appts">0</b></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>أحدث طلبات المواعيد</h2>
+              <button type="button" class="link-btn" data-goto="appointments">عرض الكل</button>
+            </div>
+            <div id="ov-recent"></div>
+          </div>
+
+          <details class="card fold-card">
+            <summary class="fold-summary">
+              <span>إحصائيات الزيارات (آخر 7 أيام)</span>
+              <span class="muted-sm" id="ov-summary-counts"></span>
+            </summary>
+            <div class="fold-body">
+              <div id="ov-chart" class="chart-wrap"></div>
+            </div>
+          </details>
+        </section>
+
+        <!-- 2. APPOINTMENTS -->
+        <section class="view" data-view="appointments" hidden>
+          <div class="seg-bar">
+            <button type="button" class="seg-btn is-active" data-status-filter="all">الكل <b id="count-all">0</b></button>
+            <button type="button" class="seg-btn" data-status-filter="new">جديد <b id="count-new">0</b></button>
+            <button type="button" class="seg-btn" data-status-filter="confirmed">مؤكد <b id="count-confirmed">0</b></button>
+            <button type="button" class="seg-btn" data-status-filter="no_answer">لم يرد <b id="count-no_answer">0</b></button>
+            <button type="button" class="seg-btn" data-status-filter="cancelled">ملغى <b id="count-cancelled">0</b></button>
+          </div>
+
+          <div class="toolbar">
+            <input type="search" id="filter-search" class="toolbar-search" placeholder="ابحث بالاسم أو الهاتف...">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-today-filter" aria-pressed="false">اليوم فقط</button>
+            <div class="date-input-wrap">
+              <input type="text" id="filter-date-display" dir="ltr" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" aria-label="التاريخ">
+              <input type="date" id="filter-date" class="date-native" aria-label="اختر يوماً">
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-date" hidden>مسح التاريخ</button>
+            <select id="filter-sort" class="toolbar-select" aria-label="الترتيب">
+              <option value="date_asc">الأقرب موعداً</option>
+              <option value="created_desc">الأحدث طلباً</option>
+              <option value="date_desc">الأبعد موعداً</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-export-csv">تصدير</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-email-logs">التنبيهات</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh" aria-label="تحديث">↻</button>
+          </div>
+
+          <div class="alert alert-error" id="dash-error" hidden></div>
+          <div class="card empty-box" id="loading-state" hidden>جارٍ التحميل...</div>
+          <div class="card empty-box" id="empty-state" hidden>لا توجد طلبات مواعيد مطابقة.</div>
+
+          <div class="card table-card" id="table-wrap" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الموعد</th>
+                  <th>المريض</th>
+                  <th>الخدمة</th>
+                  <th>ملاحظة</th>
+                  <th>الحالة</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="appointments-tbody"></tbody>
+            </table>
+          </div>
+          <div class="appt-cards" id="appointments-cards" hidden></div>
+        </section>
+
+        <!-- 3. EDIT SITE CONTENT (3 clean sub-tabs) -->
+        <section class="view" data-view="content" hidden>
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab is-active" data-subtab="info">معلومات العيادة</button>
+            <button type="button" class="subtab" data-subtab="services">الخدمات</button>
+            <button type="button" class="subtab" data-subtab="texts">النصوص والأقسام</button>
+          </div>
+
+          <!-- 3a. Clinic Info & Contact -->
+          <div class="subpanel" data-subpanel="info">
+            <div class="card">
+              <div class="card-head">
+                <h2>اسم العيادة والطبيب</h2>
+                <div class="lang-switch" data-lang-scope="brand">
+                  <button type="button" class="lang-chip is-active" data-edit-lang="ar">ع</button>
+                  <button type="button" class="lang-chip" data-edit-lang="fr">FR</button>
+                  <button type="button" class="lang-chip" data-edit-lang="en">EN</button>
+                </div>
+              </div>
+              <div class="grid-2" id="brand-loc-fields"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h2>الهاتف وأوقات العمل</h2></div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>رقم الهاتف</label>
+                  <input type="text" dir="ltr" data-cfg="contact.phone_display" id="inp-phone-display" placeholder="0542 50 85 34">
+                </div>
+                <div class="field">
+                  <label>رقم واتساب (مع رمز الدولة)</label>
+                  <input type="text" dir="ltr" data-cfg="contact.whatsapp" placeholder="213542508534">
+                </div>
+              </div>
+              <div class="grid-3 mt-14">
+                <div class="field"><label>وقت الفتح</label><input type="time" dir="ltr" data-cfg="contact.hours_open"></div>
+                <div class="field"><label>وقت الإغلاق</label><input type="time" dir="ltr" data-cfg="contact.hours_close"></div>
+                <div class="field">
+                  <label>يوم العطلة</label>
+                  <select data-cfg="contact.closed_day" data-cfg-type="int">
+                    <option value="5">الجمعة</option>
+                    <option value="6">السبت</option>
+                    <option value="0">الأحد</option>
+                    <option value="1">الاثنين</option>
+                    <option value="2">الثلاثاء</option>
+                    <option value="3">الأربعاء</option>
+                    <option value="4">الخميس</option>
+                    <option value="-1">بدون عطلة</option>
+                  </select>
+                </div>
+              </div>
+              <details class="adv-box mt-14">
+                <summary>رقم الاتصال المباشر والبريد الإلكتروني</summary>
+                <div class="grid-2 mt-12">
+                  <div class="field"><label>رقم الاتصال (بدون فراغات)</label><input type="text" dir="ltr" data-cfg="contact.phone_raw" placeholder="0542508534"></div>
+                  <div class="field"><label>البريد الإلكتروني</label><input type="email" dir="ltr" data-cfg="contact.email" placeholder="email@example.com"></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>العنوان والشبكات الاجتماعية</h2>
+                <div class="lang-switch" data-lang-scope="contact">
+                  <button type="button" class="lang-chip is-active" data-edit-lang="ar">ع</button>
+                  <button type="button" class="lang-chip" data-edit-lang="fr">FR</button>
+                  <button type="button" class="lang-chip" data-edit-lang="en">EN</button>
+                </div>
+              </div>
+              <div class="grid-2" id="contact-loc-fields"></div>
+              <div class="field mt-14">
+                <label for="inp-maps-url">رابط خرائط Google</label>
+                <div class="inline-pick">
+                  <input type="url" dir="ltr" id="inp-maps-url" data-cfg="contact.maps_url" placeholder="https://maps.app.goo.gl/...">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-resolve-map">تحديث الموقع</button>
+                </div>
+                <span class="field-hint" id="map-resolve-hint">الصق أي رابط من خرائط Google وسيتم تحديد الموقع تلقائياً دون الحاجة لإدخال الإحداثيات.</span>
+              </div>
+              <div class="grid-2 mt-14">
+                <div class="field"><label>رابط فيسبوك</label><input type="url" dir="ltr" data-cfg="contact.facebook_url" placeholder="https://facebook.com/..."></div>
+                <div class="field"><label>رابط إنستغرام</label><input type="url" dir="ltr" data-cfg="contact.instagram_url" placeholder="https://instagram.com/..."></div>
+              </div>
+              <details class="adv-box mt-14">
+                <summary>إحداثيات الخريطة (تُملأ تلقائياً)</summary>
+                <p class="field-hint">لا تحتاج لتعديلها يدوياً — إذا تركتها فارغة ستعرض الخريطة العنوان المكتوب أعلاه تلقائياً.</p>
+                <div class="grid-2 mt-12">
+                  <div class="field"><label>خط العرض</label><input type="text" dir="ltr" data-cfg="contact.maps_lat" placeholder="تلقائي"></div>
+                  <div class="field"><label>خط الطول</label><input type="text" dir="ltr" data-cfg="contact.maps_lng" placeholder="تلقائي"></div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- 3b. Services -->
+          <div class="subpanel" data-subpanel="services" hidden>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>خدمات العيادة</h2>
+                  <p class="muted-sm">الخدمات الظاهرة هنا تُعرض مباشرة للزوار وفي نموذج الحجز.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-new-service">+ خدمة جديدة</button>
+              </div>
+              <div id="services-list" class="row-list"></div>
+            </div>
+          </div>
+
+          <!-- 3c. Texts & Sections -->
+          <div class="subpanel" data-subpanel="texts" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>نصوص الصفحة الرئيسية</h2>
+                <div class="lang-switch" data-lang-scope="content">
+                  <button type="button" class="lang-chip is-active" data-edit-lang="ar">ع</button>
+                  <button type="button" class="lang-chip" data-edit-lang="fr">FR</button>
+                  <button type="button" class="lang-chip" data-edit-lang="en">EN</button>
+                </div>
+              </div>
+              <div id="content-accordions"></div>
+            </div>
+
+            <details class="card fold-card">
+              <summary class="fold-summary">
+                <span>ترتيب وإظهار أقسام الموقع</span>
+                <span class="muted-sm">أظهر أو أخفِ أو أعد الترتيب</span>
+              </summary>
+              <div class="fold-body">
+                <div id="sections-order-list" class="row-list"></div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. MEDIA -->
+        <section class="view" data-view="media" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>الصور والفيديو</h2>
+                <p class="muted-sm">تُضغط الصور تلقائياً قبل الرفع لتبقى الصفحة سريعة.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-add-video-url">+ رابط فيديو</button>
+            </div>
+
+            <div class="upload-row">
+              <label class="dropzone" id="media-dropzone" for="media-file-input">
+                <input type="file" id="media-file-input" accept="image/*,video/mp4,video/webm" multiple hidden>
+                <strong>+ اضغط لرفع صور أو فيديو</strong>
+                <span>من الهاتف أو الكمبيوتر</span>
+              </label>
+              <div class="field upload-cat">
+                <label for="upload-usage">أين تُعرض؟</label>
+                <select id="upload-usage">
+                  <option value="gallery">معرض العيادة</option>
+                  <option value="doctor">صورة الطبيب</option>
+                  <option value="logo">الشعار</option>
+                  <option value="favicon">الأيقونة الصغيرة</option>
+                  <option value="video">فيديو</option>
+                  <option value="general">عام</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="upload-status" id="upload-status" hidden></div>
+
+            <div class="filter-pills">
+              <button type="button" class="pill is-active" data-mfilter="all">الكل</button>
+              <button type="button" class="pill" data-mfilter="gallery">المعرض</button>
+              <button type="button" class="pill" data-mfilter="doctor">الطبيب</button>
+              <button type="button" class="pill" data-mfilter="video">الفيديو</button>
+              <button type="button" class="pill" data-mfilter="brand">الشعار</button>
+            </div>
+
+            <div class="media-grid" id="media-grid"></div>
+          </div>
+          <input type="file" id="hidden-replace-input" accept="image/*,video/mp4,video/webm" hidden>
+          <input type="file" id="hidden-quick-input" accept="image/*" hidden>
+        </section>
+
+        <!-- 5. APPEARANCE & SETTINGS -->
+        <section class="view" data-view="settings" hidden>
+          <div class="card">
+            <div class="card-head"><h2>الشعار وصورة الطبيب</h2></div>
+            <div class="asset-grid">
+              <div class="asset-item">
+                <img src="/logo.svg" alt="" id="prev-logo" class="asset-thumb">
+                <div>
+                  <strong>شعار العيادة</strong>
+                  <div class="btn-row mt-6">
+                    <button type="button" class="btn btn-soft btn-xs" data-quick-upload="brand.logo_url" data-upload-usage="logo">تغيير</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-pick-target="brand.logo_url">من المكتبة</button>
+                  </div>
+                </div>
+              </div>
+              <div class="asset-item">
+                <img src="/images/doctor-zouaoui.jpg" alt="" id="prev-doctor" class="asset-thumb">
+                <div>
+                  <strong>صورة الطبيب</strong>
+                  <div class="btn-row mt-6">
+                    <button type="button" class="btn btn-soft btn-xs" data-quick-upload="brand.doctor_photo_url" data-upload-usage="doctor">تغيير</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-pick-target="brand.doctor_photo_url">من المكتبة</button>
+                  </div>
+                </div>
+              </div>
+              <div class="asset-item">
+                <img src="/favicon.svg" alt="" id="prev-favicon" class="asset-thumb">
+                <div>
+                  <strong>أيقونة المتصفح</strong>
+                  <div class="btn-row mt-6">
+                    <button type="button" class="btn btn-soft btn-xs" data-quick-upload="brand.favicon_url" data-upload-usage="favicon">تغيير</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-pick-target="brand.favicon_url">من المكتبة</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>الألوان واللغات</h2>
+              <button type="button" class="link-btn" id="btn-reset-theme">استعادة الافتراضي</button>
+            </div>
+            <div class="preset-grid">
+              <button type="button" class="preset-card" data-preset="meta"><span class="swatch swatch-meta"></span>أزرق</button>
+              <button type="button" class="preset-card" data-preset="navy"><span class="swatch swatch-navy"></span>كحلي طبي</button>
+              <button type="button" class="preset-card" data-preset="emerald"><span class="swatch swatch-emerald"></span>أخضر هادئ</button>
+              <button type="button" class="preset-card" data-preset="teal"><span class="swatch swatch-teal"></span>تركوازي</button>
+            </div>
+
+            <div class="checks-row mt-16">
+              <label class="chk"><input type="checkbox" checked disabled> العربية</label>
+              <label class="chk"><input type="checkbox" id="lang-fr-toggle"> الفرنسية</label>
+              <label class="chk"><input type="checkbox" id="lang-en-toggle"> الإنجليزية</label>
+            </div>
+
+            <details class="adv-box mt-16">
+              <summary>تخصيص متقدم للألوان والخطوط ونتائج Google</summary>
+              <div class="color-grid mt-12">
+                <label class="color-item"><span>اللون الرئيسي</span><input type="color" data-cfg="theme.primary"></label>
+                <label class="color-item"><span>زر واتساب</span><input type="color" data-cfg="theme.whatsapp"></label>
+                <label class="color-item"><span>الخلفية</span><input type="color" data-cfg="theme.bg"></label>
+                <label class="color-item"><span>الخلفية الثانوية</span><input type="color" data-cfg="theme.bg_alt"></label>
+                <label class="color-item"><span>النصوص</span><input type="color" data-cfg="theme.ink"></label>
+                <label class="color-item"><span>أسفل الصفحة</span><input type="color" data-cfg="theme.footer_bg"></label>
+              </div>
+              <div class="grid-3 mt-14">
+                <div class="field">
+                  <label for="font-ar">الخط العربي</label>
+                  <select id="font-ar" data-cfg="theme.font_ar">
+                    <option value="Cairo">Cairo</option>
+                    <option value="Tajawal">Tajawal</option>
+                    <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="font-latin">الخط اللاتيني</label>
+                  <select id="font-latin" data-cfg="theme.font_latin">
+                    <option value="Cairo">Cairo</option>
+                    <option value="Inter">Inter</option>
+                    <option value="IBM Plex Sans Arabic">IBM Plex Sans</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="theme-radius">شكل الزوايا</label>
+                  <select id="theme-radius" data-cfg="theme.radius">
+                    <option value="default">متوسطة</option>
+                    <option value="sharp">حادة</option>
+                    <option value="rounded">دائرية</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mt-14" id="seo-loc-fields"></div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>تغيير كلمة المرور</h2></div>
+            <form id="password-form" class="form-narrow" novalidate>
+              <div class="alert alert-error" id="password-error" hidden></div>
+              <div class="field"><label for="current_password">كلمة المرور الحالية</label><input type="password" id="current_password" dir="ltr" autocomplete="current-password" required></div>
+              <div class="field"><label for="new_password">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input type="password" id="new_password" dir="ltr" autocomplete="new-password" minlength="8" required></div>
+              <div class="field"><label for="confirm_password">تأكيد كلمة المرور الجديدة</label><input type="password" id="confirm_password" dir="ltr" autocomplete="new-password" minlength="8" required></div>
+              <button type="submit" class="btn btn-primary btn-sm" id="password-submit">حفظ كلمة المرور</button>
+            </form>
+          </div>
+
+          <details class="card fold-card">
+            <summary class="fold-summary">
+              <span>معلومات النظام والمسودة</span>
+              <span class="driver-pill" id="driver-pill">...</span>
+            </summary>
+            <div class="fold-body">
+              <p class="muted-sm" id="settings-driver-desc"></p>
+              <div class="btn-row mt-12">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-settings-logs">سجل التنبيهات</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-discard-draft">إلغاء التعديلات غير المنشورة</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Service Modal (Arabic-first, extras folded) -->
+  <div class="modal-backdrop" id="service-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="service-modal-title">خدمة جديدة</h2>
+        <button type="button" class="btn-icon" data-close-modal="service-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="service-form" class="modal-body" novalidate>
+        <input type="hidden" id="svc-id">
+        <div class="field"><label for="svc-title-ar">اسم الخدمة</label><input type="text" id="svc-title-ar" required placeholder="مثال: تنظيف وتبييض الأسنان"></div>
+        <div class="field mt-12"><label for="svc-desc-ar">وصف مختصر</label><textarea id="svc-desc-ar" rows="3" placeholder="شرح بسيط للخدمة..."></textarea></div>
+        <label class="chk mt-12"><input type="checkbox" id="svc-visible" checked> إظهار الخدمة للزوار</label>
+
+        <details class="adv-box mt-14">
+          <summary>خيارات إضافية وترجمات (اختياري)</summary>
+          <div class="grid-2 mt-12">
+            <div class="field">
+              <label for="svc-icon">الأيقونة</label>
+              <select id="svc-icon">
+                <option value="tooth">سن (جراحة)</option>
+                <option value="braces">تقويم</option>
+                <option value="shield">درع طبي</option>
+                <option value="smile">ابتسامة (أطفال)</option>
+                <option value="mold">قالب</option>
+                <option value="sparkle">تبييض</option>
+                <option value="heart">رعاية</option>
+                <option value="scan">فحص</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="svc-status">الحالة</label>
+              <select id="svc-status">
+                <option value="published">منشورة</option>
+                <option value="draft">مسودة</option>
+              </select>
+            </div>
+          </div>
+          <div class="field mt-12"><label for="svc-tags-ar">نقاط مختصرة (افصل بينها بفاصلة)</label><input type="text" id="svc-tags-ar" placeholder="فحص شامل، متابعة"></div>
+          <div class="field mt-12">
+            <label for="svc-image">صورة للخدمة</label>
+            <div class="inline-pick">
+              <input type="text" id="svc-image" dir="ltr" placeholder="">
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-pick-svc-img">اختر</button>
+            </div>
+          </div>
+          <div class="field mt-12"><label>الاسم بالفرنسية</label><input type="text" id="svc-title-fr" dir="ltr"></div>
+          <div class="field mt-10"><label>الوصف بالفرنسية</label><textarea id="svc-desc-fr" rows="2" dir="ltr"></textarea></div>
+          <input type="hidden" id="svc-tags-fr">
+          <div class="field mt-12"><label>الاسم بالإنجليزية</label><input type="text" id="svc-title-en" dir="ltr"></div>
+          <div class="field mt-10"><label>الوصف بالإنجليزية</label><textarea id="svc-desc-en" rows="2" dir="ltr"></textarea></div>
+          <input type="hidden" id="svc-tags-en">
+        </details>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="service-modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="svc-save-btn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Edit Modal -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>تعديل الملف</h2>
+        <button type="button" class="btn-icon" data-close-modal="media-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="media-form" class="modal-body" novalidate>
+        <input type="hidden" id="med-id">
+        <div class="field"><label for="med-title-ar">العنوان</label><input type="text" id="med-title-ar"></div>
+        <div class="field mt-12">
+          <label for="med-usage">مكان العرض</label>
+          <select id="med-usage">
+            <option value="gallery">معرض العيادة</option>
+            <option value="doctor">صورة الطبيب</option>
+            <option value="logo">الشعار</option>
+            <option value="favicon">الأيقونة الصغيرة</option>
+            <option value="video">فيديو</option>
+            <option value="general">عام</option>
+          </select>
+        </div>
+        <label class="chk mt-12"><input type="checkbox" id="med-visible" checked> إظهار في الموقع</label>
+        <details class="adv-box mt-14">
+          <summary>الترجمات والنص البديل (اختياري)</summary>
+          <div class="field mt-12"><label>العنوان بالفرنسية</label><input type="text" id="med-title-fr" dir="ltr"></div>
+          <div class="field mt-10"><label>العنوان بالإنجليزية</label><input type="text" id="med-title-en" dir="ltr"></div>
+          <div class="field mt-10"><label>وصف الصورة (Alt)</label><input type="text" id="med-alt-ar"></div>
+        </details>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="media-modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Video URL Modal -->
+  <div class="modal-backdrop" id="video-url-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>إضافة فيديو</h2>
+        <button type="button" class="btn-icon" data-close-modal="video-url-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="video-url-form" class="modal-body" novalidate>
+        <div class="field"><label for="vid-url">رابط YouTube أو Vimeo</label><input type="url" id="vid-url" dir="ltr" required placeholder="https://www.youtube.com/watch?v=..."></div>
+        <div class="field mt-12"><label for="vid-title-ar">عنوان الفيديو</label><input type="text" id="vid-title-ar" placeholder="جولة داخل العيادة"></div>
+        <details class="adv-box mt-12">
+          <summary>الترجمات (اختياري)</summary>
+          <div class="field mt-10"><label>بالفرنسية</label><input type="text" id="vid-title-fr" dir="ltr"></div>
+          <div class="field mt-10"><label>بالإنجليزية</label><input type="text" id="vid-title-en" dir="ltr"></div>
+        </details>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="video-url-modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Picker Modal -->
+  <div class="modal-backdrop" id="picker-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>اختر صورة</h2>
+        <button type="button" class="btn-icon" data-close-modal="picker-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-grid" id="picker-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card modal-preview">
+      <div class="modal-header">
+        <h2>معاينة قبل النشر</h2>
+        <div class="btn-row">
+          <select id="preview-lang" class="toolbar-select" aria-label="اللغة">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+          <button type="button" class="btn btn-ghost btn-xs is-active" id="prev-desk">كمبيوتر</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="prev-mob">هاتف</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs" id="prev-open-tab">فتح ↗</a>
+          <button type="button" class="btn btn-primary btn-xs" id="prev-publish-now">نشر الآن</button>
+          <button type="button" class="btn-icon" data-close-modal="preview-modal" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <iframe id="preview-iframe" title="معاينة الموقع" class="preview-iframe"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Logs Modal -->
+  <div class="modal-backdrop" id="email-logs-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>سجل التنبيهات</h2>
+        <button type="button" class="btn-icon" data-close-modal="email-logs-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm mb-12" id="email-logs-status"></p>
+        <div id="email-logs-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-title">تأكيد</h2>
+        <button type="button" class="btn-icon" data-close-modal="confirm-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-desc"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="confirm-modal">إلغاء</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/js/admin.js?v=13"></script>
+  <script src="/js/admin-cms.js?v=13"></script>
+</body>
+</html>

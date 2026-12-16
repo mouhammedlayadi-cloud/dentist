@@ -1,0 +1,9 @@
+node_modules/
+data/
+uploads/
+public/uploads/
+.env
+.netlify/
+*.log
+*.zip
+.DS_Store
